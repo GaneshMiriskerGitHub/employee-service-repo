@@ -1,0 +1,28 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      java: corretto17    # or openjdk11/openjdk17 depending on your project
+    commands:
+      - echo Installing Maven
+      - mvn --version
+
+  pre_build:
+    commands:
+      - echo Logging in to AWS...
+      # If using ECR or any AWS services, login commands go here
+
+  build:
+    commands:
+      - echo Building the Spring Boot app...
+      - mvn clean package -DskipTests
+
+  post_build:
+    commands:
+      - echo Build completed successfully!
+
+artifacts:
+  files:
+    - target/*.jar
+  discard-paths: yes
